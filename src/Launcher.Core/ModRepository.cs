@@ -56,6 +56,14 @@ public sealed record ModListing(string Id, string Name, string Description, stri
     /// <summary>Optional NativeMods client payload summary from <c>mods.json</c> (<c>nativeClient</c>).</summary>
     public NativeClientSummary? NativeClient { get; init; }
     public bool HasNativeClient => NativeClient is not null;
+    /// <summary>Optional author explanations for entries in <see cref="Depends"/>.</summary>
+    public IReadOnlyDictionary<string, string> DependencyReasons { get; init; } = ModRelationParser.EmptyReasons;
+    /// <summary>Optional/recommended companion mods (<c>recommended</c> / <c>optionalDepends</c>).</summary>
+    public IReadOnlyList<ModRelation> Recommended { get; init; } = [];
+    /// <summary>Mods declared incompatible with this listing (<c>incompatibleWith</c>).</summary>
+    public IReadOnlyList<ModRelation> IncompatibleWith { get; init; } = [];
+    /// <summary>Mods with overlapping gameplay features (<c>overlapsWith</c>).</summary>
+    public IReadOnlyList<ModRelation> OverlapsWith { get; init; } = [];
 }
 
 /// <summary>Which LocalExile versions a mod says it works with: <c>compatibleClientVersions</c> in its mod.json (and the
@@ -183,6 +191,10 @@ public static class ModRepository
             {
                 Listed = Text("leagues") == "listed",
                 NativeClient = mod.TryGetProperty("nativeClient", out var nc) ? NativeModsClientStore.TryReadSummary(nc) : null,
+                DependencyReasons = mod.TryGetProperty("dependencyReasons", out var dr) ? ModRelationParser.ReadDependencyReasons(dr) : ModRelationParser.EmptyReasons,
+                Recommended = ModRelationParser.ReadRecommended(mod, id),
+                IncompatibleWith = mod.TryGetProperty("incompatibleWith", out var inc) ? ModRelationParser.Read(inc, id) : [],
+                OverlapsWith = mod.TryGetProperty("overlapsWith", out var ovl) ? ModRelationParser.Read(ovl, id) : [],
             });
         }
         return result;

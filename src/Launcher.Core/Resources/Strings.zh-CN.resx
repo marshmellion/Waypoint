@@ -791,6 +791,9 @@
   <data name="Text_0e4133cd4d29" xml:space="preserve">
     <value>本地运行包装脚本</value>
   </data>
+  <data name="Text_0e4480af4e10" xml:space="preserve">
+    <value>可选与推荐</value>
+  </data>
   <data name="Text_0e47f09a748f" xml:space="preserve">
     <value>放大</value>
   </data>
@@ -1463,6 +1466,9 @@
   <data name="Text_1b18ebbc3f49" xml:space="preserve">
     <value>战斗遭遇</value>
   </data>
+  <data name="Text_1b190bd81af6" xml:space="preserve">
+    <value>请在安装 {0} 前确认依赖项和兼容性。</value>
+  </data>
   <data name="Text_1b275277ece1" xml:space="preserve">
     <value>此修订版本没有受支持的模组宿主。</value>
   </data>
@@ -1761,6 +1767,9 @@
   <data name="Text_2125db5eddda" xml:space="preserve">
     <value>LocalExile 已就绪</value>
   </data>
+  <data name="Text_2130a7515300" xml:space="preserve">
+    <value>在已配置的仓库中找不到一个或多个必需模组。</value>
+  </data>
   <data name="Text_213d05dc1861" xml:space="preserve">
     <value>键盘：Ctrl+1–9 选择页面 · Ctrl+Tab / Ctrl+Shift+Tab 在页面间切换 · Ctrl+F 搜索当前页面 · F5 刷新本地状态。外观跟随 Waypoint 的深色主题和 Windows 高对比度。</value>
   </data>
@@ -1895,6 +1904,9 @@
   </data>
   <data name="Text_2331c395597e" xml:space="preserve">
     <value>退出前无法验证服务状态。</value>
+  </data>
+  <data name="Text_234d862d95a0" xml:space="preserve">
+    <value>安装 {0}</value>
   </data>
   <data name="Text_2352036acf65" xml:space="preserve">
     <value>GitHub 个人访问令牌</value>
@@ -2957,6 +2969,9 @@
   <data name="Text_3659acba9aa2" xml:space="preserve">
     <value>所选操作将直接执行，不再显示关闭对话框。</value>
   </data>
+  <data name="Text_366b77fe4ffc" xml:space="preserve">
+    <value>当前冲突</value>
+  </data>
   <data name="Text_36786280d525" xml:space="preserve">
     <value>盾牌</value>
   </data>
@@ -2971,6 +2986,9 @@
   </data>
   <data name="Text_3680fcad01f4" xml:space="preserve">
     <value>水晶塔</value>
+  </data>
+  <data name="Text_36829fce26a2" xml:space="preserve">
+    <value>高级模组界面</value>
   </data>
   <data name="Text_3697474827b1" xml:space="preserve">
     <value>玩家每次选择移动速度时获得的移动速度提高幅度。</value>
@@ -4092,6 +4110,9 @@
   <data name="Text_4cc500db62ed" xml:space="preserve">
     <value>线程</value>
   </data>
+  <data name="Text_4cc5d6c8b99d" xml:space="preserve">
+    <value>在“概览”顶部内联显示模组兼容性</value>
+  </data>
   <data name="Text_4ccbd3505c23" xml:space="preserve">
     <value>复制：正在使用的文件夹会得到自己的副本，{0:0.#} GB。</value>
   </data>
@@ -4541,6 +4562,9 @@
   </data>
   <data name="Text_55880f0e7438" xml:space="preserve">
     <value>操作输出</value>
+  </data>
+  <data name="Text_558d12a8b445" xml:space="preserve">
+    <value>在模组页面启用安装前依赖与兼容性提示、“兼容性”选项卡以及当前冲突提醒。</value>
   </data>
   <data name="Text_5594a1f9def3" xml:space="preserve">
     <value>退出前停止服务器和游戏</value>
@@ -5380,6 +5404,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_657233ccc108" xml:space="preserve">
     <value>服务器端口被占用</value>
   </data>
+  <data name="Text_65753b0ac166" xml:space="preserve">
+    <value>已知冲突</value>
+  </data>
   <data name="Text_657bbc8a917a" xml:space="preserve">
     <value>符文石</value>
   </data>
@@ -5694,6 +5721,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_6bcc57656e43" xml:space="preserve">
     <value>构建 {0} 的 LECE 客户端部分失败。</value>
+  </data>
+  <data name="Text_6be36ca49ee8" xml:space="preserve">
+    <value>缺失</value>
   </data>
   <data name="Text_6be75605dc98" xml:space="preserve">
     <value>补给</value>
@@ -6397,6 +6427,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_7ac5b6d5456b" xml:space="preserve">
     <value>显示服务详情</value>
   </data>
+  <data name="Text_7ac67894d8a3" xml:space="preserve">
+    <value>全部安装 ({0})</value>
+  </data>
   <data name="Text_7ad35008821d" xml:space="preserve">
     <value>添加已有的文件夹…</value>
   </data>
@@ -6519,6 +6552,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_7cf77adcf36c" xml:space="preserve">
     <value>正在启动 dev host …</value>
+  </data>
+  <data name="Text_7d07f7bf6afa" xml:space="preserve">
+    <value>安装此模组及必需项 ({0})</value>
   </data>
   <data name="Text_7d0a4fb5a543" xml:space="preserve">
     <value>已链接到 {0}</value>
@@ -6696,6 +6732,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_8086639ebb70" xml:space="preserve">
     <value>正在 GitHub 上检查最新的 LECE 版本…</value>
+  </data>
+  <data name="Text_808ad119b3b4" xml:space="preserve">
+    <value>安装后停用冲突的模组</value>
   </data>
   <data name="Text_808fc010f815" xml:space="preserve">
     <value>{0}：{1}（备份时）</value>
@@ -7047,6 +7086,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_883c6a4d10b7" xml:space="preserve">
     <value>以 #RRGGBB 格式输入颜色，例如 #2584D7。</value>
+  </data>
+  <data name="Text_88545c385be9" xml:space="preserve">
+    <value>与已启用的模组冲突：{0}</value>
   </data>
   <data name="Text_885a693a2ff9" xml:space="preserve">
     <value>LocalExile 服务器源码副本（包含 GameServer.slnx 的文件夹）</value>
@@ -7545,6 +7587,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_920e9e98bd8c" xml:space="preserve">
     <value>选择模式以管理其模块和可用性。每个模式拥有独立的角色和仓库。</value>
+  </data>
+  <data name="Text_92340695899b" xml:space="preserve">
+    <value>已生效</value>
   </data>
   <data name="Text_923f66176454" xml:space="preserve">
     <value>正在下载 {0} … {1:N0} KB</value>
@@ -8917,6 +8962,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_aaebb3beb0a2" xml:space="preserve">
     <value>模块路径无效。</value>
   </data>
+  <data name="Text_aafa9f3a8e4d" xml:space="preserve">
+    <value>仅安装此模组</value>
+  </data>
   <data name="Text_aafc7b0e9b9e" xml:space="preserve">
     <value>武器</value>
   </data>
@@ -8985,6 +9033,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_ac064df8bde5" xml:space="preserve">
     <value>灾魇石达到上限时的操作</value>
+  </data>
+  <data name="Text_ac0cf9c50aca" xml:space="preserve">
+    <value>将“必需模组”、“可选与推荐”、“已知冲突”和“功能重叠”从“兼容性”选项卡移至“概览”顶部。</value>
   </data>
   <data name="Text_ac1488c5ec24" xml:space="preserve">
     <value>备份并创建</value>
@@ -9374,6 +9425,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   </data>
   <data name="Text_b370dc0062ea" xml:space="preserve">
     <value>live.ps1：构建并启动服务器，然后启动游戏（会关闭正在运行的游戏）</value>
+  </data>
+  <data name="Text_b37ddf1f6e0f" xml:space="preserve">
+    <value>兼容性</value>
   </data>
   <data name="Text_b3919f6581ff" xml:space="preserve">
     <value>内部标记</value>
@@ -9900,6 +9954,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_bd44702b0d22" xml:space="preserve">
     <value>链接：正在使用的文件夹会从此客户端所在的文件夹运行游戏。不复制任何内容，那边的更改也会影响这里。</value>
   </data>
+  <data name="Text_bd6bd8b403b5" xml:space="preserve">
+    <value>功能重叠</value>
+  </data>
   <data name="Text_bd6efebc21c0" xml:space="preserve">
     <value>LECE（LocalExile 客户端扩展）</value>
   </data>
@@ -10217,6 +10274,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   </data>
   <data name="Text_c3f80698ef0a" xml:space="preserve">
     <value>采集器已启动。</value>
+  </data>
+  <data name="Text_c407003fa6a6" xml:space="preserve">
+    <value>与已启用的模组存在功能重叠：{0}</value>
   </data>
   <data name="Text_c409c66f71f2" xml:space="preserve">
     <value>官方</value>
@@ -10667,6 +10727,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_cd13023ca473" xml:space="preserve">
     <value>正在发放 {0}…</value>
+  </data>
+  <data name="Text_cd19cddcf040" xml:space="preserve">
+    <value>由其他依赖项所需。</value>
   </data>
   <data name="Text_cd27f46c485b" xml:space="preserve">
     <value>自定义颜色</value>
@@ -11958,6 +12021,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_e66c880f7ed7" xml:space="preserve">
     <value>同时拾取圣甲虫。</value>
   </data>
+  <data name="Text_e674447337e8" xml:space="preserve">
+    <value>可安装</value>
+  </data>
   <data name="Text_e6acd5da3a93" xml:space="preserve">
     <value>显示为以下联盟的模式：{0}</value>
   </data>
@@ -12176,6 +12242,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_ea93d6a262ec" xml:space="preserve">
     <value>工具</value>
+  </data>
+  <data name="Text_ea97989726bd" xml:space="preserve">
+    <value>必需模组</value>
   </data>
   <data name="Text_ead0b90e1990" xml:space="preserve">
     <value>仅限在此创建的配置文件，不能是当前使用的或最后一个。它会移到回收站。</value>
@@ -12750,6 +12819,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_f596b21dfb42" xml:space="preserve">
     <value>物品制作器需要源码副本：此 LocalExile 发行版的服务器中没有制作器，而且发行版不包含用于发放物品的客户端控制桥接程序。</value>
   </data>
+  <data name="Text_f59da61353e3" xml:space="preserve">
+    <value>请先安装必需依赖项，或选择“安装此模组及必需项”。</value>
+  </data>
   <data name="Text_f5bbcb40056e" xml:space="preserve">
     <value>重启 {0}</value>
   </data>
@@ -12893,6 +12965,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_f938c3286fd7" xml:space="preserve">
     <value>清理</value>
+  </data>
+  <data name="Text_f9482daabbc2" xml:space="preserve">
+    <value>已安装（已停用）</value>
   </data>
   <data name="Text_f950109fcbe6" xml:space="preserve">
     <value>骨骼</value>
@@ -13196,6 +13271,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_fe73b3e30e31" xml:space="preserve">
     <value>掉落与装备</value>
+  </data>
+  <data name="Text_fea2a167cfec" xml:space="preserve">
+    <value>可选 / 推荐模组</value>
   </data>
   <data name="Text_fea4f8f76fc1" xml:space="preserve">
     <value>堡垒</value>

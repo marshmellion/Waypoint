@@ -240,6 +240,7 @@ public partial class MainWindow : Window
         };
         SettingsView.CheckUpdatesRequested += () => _ = CheckForUpdates(manual: true);
         SettingsView.DeveloperModeChanged += ShowMode;
+        SettingsView.ModCompatibilityDisplayChanged += Mods.RefreshCompatibilityDisplay;
         L.Current.PropertyChanged += (_, _) => ShowLanguage();
         Theme.Changed += () =>
         {

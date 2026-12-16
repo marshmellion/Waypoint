@@ -1242,6 +1242,17 @@ with the incompatibility warning under them when there is one. A checked enable 
 presented as a live load; **Check live status** stays in My Mods' ⋮ menu. An up-to-date package is text rather than a
 disabled action button.
 
+Mod manifests (`mod.json`) and repository indexes (`mods.json`) may also carry optional relationship metadata beside
+`depends`: `dependencyReasons`, `recommended` (or `optionalDepends`), `incompatibleWith`, and `overlapsWith`
+(`ModCompatibilityResolver`). By default (`Settings.AdvancedModdingUi` off), **My Mods** and **Browse** rows, single-click
+installs, and mod pages keep the simple layout. Turning on **Settings → Mods → Advanced modding UI** enables the
+pre-install dependency and compatibility dialog (`ModInstallDialog`, offering **Install mod only**, **Install mod +
+required**, **Install all**, and disabling conflicting mods when installing a single mod; **Update all** stays
+non-interactive), active conflict and overlap alert banners on the mod page, and the four-section compatibility view
+(**Required Mods**, **Optional & Recommended**, **Known Incompatibilities**, **Feature Overlap**, with clickable mod
+links and quick **Install** / **Disable** actions). **Show mod compatibility inline on Overview** moves those sections
+from the **Compatibility** tab to the top of **Overview**.
+
 **Settings** remains visible so an uninstalled mod, an installed package without a declaration, a release without support,
 an empty declaration and a read/validation failure each have an explanation. Missing declarations do not imply that the mod
 has no separate configuration files. Save, Discard and Reset stay below the scrolling form. Save requires an edited form

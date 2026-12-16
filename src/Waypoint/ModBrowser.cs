@@ -769,6 +769,82 @@ sealed class ModBrowser(Shared shared) : IDisposable
             .OrderBy(i => i.Title, StringComparer.CurrentCultureIgnoreCase).ToList();
     }
 
+    string? _cachedModuleRoot;
+    IReadOnlySet<string>? _cachedModules;
+
+    public IReadOnlySet<string> BuiltInModules()
+    {
+        string? root = shared.Workspace.Latest?.Root;
+        if (string.IsNullOrEmpty(root) || !Directory.Exists(Path.Combine(root, "Modules")))
+            return new HashSet<string>(StringComparer.Ordinal) { "Game" };
+        if (_cachedModules is not null && string.Equals(_cachedModuleRoot, root, StringComparison.Ordinal))
+            return _cachedModules;
+        _cachedModuleRoot = root;
+        _cachedModules = ModCatalog.ModuleIds(root);
+        return _cachedModules;
+    }
+
+    public IReadOnlyDictionary<string, BrowseItem> CatalogItems(IReadOnlyList<ModEntry> installed, ModSource? preferredSource = null)
+    {
+        var items = new Dictionary<string, BrowseItem>(StringComparer.OrdinalIgnoreCase);
+        IEnumerable<ModSource> ordered = Listings.Where(s => !s.IsCommunityCatalogue).Append(ModSource.Community);
+        if (preferredSource is not null)
+            ordered = ordered.Prepend(preferredSource).DistinctBy(s => s.CacheKey);
+        foreach (var src in ordered)
+        {
+            foreach (var item in Items(src, installed))
+                items.TryAdd(item.Listing.Id, item);
+        }
+        return items;
+    }
+
+    public IReadOnlyDictionary<string, ModListing> CatalogListings(IReadOnlyList<ModEntry> installed, ModSource? preferredSource = null, ModListing? targetOverride = null)
+    {
+        var listings = new Dictionary<string, ModListing>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (id, item) in CatalogItems(installed, preferredSource))
+            listings[id] = item.Listing;
+        if (targetOverride is not null)
+            listings[targetOverride.Id] = targetOverride;
+        return listings;
+    }
+
+    public ModCompatibilityReport ResolveCompatibility(string modId, IReadOnlyList<ModEntry> installed, ModSource? preferredSource = null, ModListing? targetOverride = null) =>
+        ModCompatibilityResolver.Resolve(modId, installed, CatalogListings(installed, preferredSource, targetOverride), BuiltInModules());
+
+    public ModInstallPlan BuildInstallPlan(BrowseItem item, IReadOnlyList<ModEntry> installed) =>
+        ModCompatibilityResolver.BuildInstallPlan(item.Listing.Id, installed, CatalogListings(installed, item.BrowseSource, item.Listing), BuiltInModules());
+
+    /// <summary>Orders required dependencies first, then target, then selected optional mods (with any missing available dependencies of those optional mods).</summary>
+    public static IReadOnlyList<string> BuildDependencyInstallOrder(
+        string targetId,
+        ModInstallPlan plan,
+        IReadOnlyList<string> selectedOptionalIds,
+        IReadOnlyList<ModEntry> installed,
+        IReadOnlyDictionary<string, ModListing> catalog,
+        IReadOnlySet<string>? builtInModules = null)
+    {
+        var installedIds = new HashSet<string>(installed.Select(e => e.Id), StringComparer.OrdinalIgnoreCase);
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var order = new List<string>();
+        void AddIfMissing(string id)
+        {
+            if (!installedIds.Contains(id) && seen.Add(id))
+                order.Add(id);
+        }
+        foreach (var req in plan.AvailableMissingRequired)
+            AddIfMissing(req.Id);
+        if (seen.Add(targetId))
+            order.Add(targetId);
+        foreach (var optId in selectedOptionalIds)
+        {
+            var optPlan = ModCompatibilityResolver.BuildInstallPlan(optId, installed, catalog, builtInModules);
+            foreach (var dep in optPlan.AvailableMissingRequired)
+                AddIfMissing(dep.Id);
+            AddIfMissing(optId);
+        }
+        return order;
+    }
+
     /// <summary>Release history shown on a mod's Versions tab.</summary>
     public IReadOnlyList<ModRelease> HistoryFor(BrowseItem item) =>
         item.FromCommunityCatalogue
@@ -2120,4 +2196,27 @@ static class ModsText
 
     public static string Untrusted(BrowseItem item) =>
         L.Text("{0} comes from {1}, not from the official mods. A mod runs with the Gateway's rights on your PC: install it only from a repository you trust.", item.Title, item.Publisher?.Label ?? item.Source.Selection);
+
+    public static (int ActiveConflicts, int ActiveOverlaps, int MissingRequired, string? ConflictTip, string? OverlapTip, string? CombinedTip) CompatibilitySummary(
+        ModCompatibilityReport report, bool isActiveTarget)
+    {
+        int missingRequired = report.MissingRequiredCount;
+        if (!isActiveTarget) return (0, 0, missingRequired, null, null, null);
+        var conflicts = report.Incompatibilities.Where(r => r.IsActive).ToArray();
+        var overlaps = report.Overlaps.Where(r => r.IsActive).ToArray();
+        string? conflictTip = conflicts.Length > 0
+            ? L.Text("Conflicts with enabled mod(s): {0}", string.Join(", ", conflicts.Select(c => c.Title)))
+            : null;
+        string? overlapTip = overlaps.Length > 0
+            ? L.Text("Feature overlap with enabled mod(s): {0}", string.Join(", ", overlaps.Select(o => o.Title)))
+            : null;
+        string? combinedTip = (conflictTip, overlapTip) switch
+        {
+            (not null, not null) => conflictTip + "\n" + overlapTip,
+            (not null, null) => conflictTip,
+            (null, not null) => overlapTip,
+            _ => null,
+        };
+        return (conflicts.Length, overlaps.Length, missingRequired, conflictTip, overlapTip, combinedTip);
+    }
 }
