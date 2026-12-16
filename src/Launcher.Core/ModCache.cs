@@ -59,7 +59,10 @@ public sealed class ModViewCache
                     || mod.Name is null || mod.Description is null
                     || mod.Author is null || mod.Version is null || mod.Kind is null
                     || (mod.Path is null || (mod.Path.Length > 0 && mod.Path != "mods/" + mod.Id))
-                    || mod.Depends is null)
+                    || mod.Depends is null
+                    || mod.Commands is null
+                    || mod.Commands.Count > ModCommandParser.MaxCommands
+                    || mod.Commands.Any(c => c is null || string.IsNullOrWhiteSpace(c.Command) || c.Description is null || c.Category is null || c.Scope is null))
                     return null;
             string expectedDownloadPrefix = $"https://github.com/{pubSource.Key}/releases/download/";
             var history = new Dictionary<string, IReadOnlyList<ModRelease>>(StringComparer.Ordinal);

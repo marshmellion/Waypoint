@@ -32,6 +32,10 @@ partial class ModsTab : UserControl
     BrowseItem? _pageItem;
     ModEntry? _pageEntry;
     string _pageReadme = "";
+    IReadOnlyDictionary<string, string> _pageChangelogSections = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+    bool _pageChangelogLoaded;
+    readonly Dictionary<string, bool> _versionExpanded = new(StringComparer.Ordinal);
+    IReadOnlyList<ModCommand> _pageCommands = [];
     int _pageGeneration;
     int _browseGeneration;
     ModSettingsForm? _form;
@@ -45,6 +49,7 @@ partial class ModsTab : UserControl
 
     public ModsTab() => InitializeComponent();
 
+    bool AdvancedModdingUi => _shared.Settings.AdvancedModdingUi;
     RuntimeSnapshot? State => _shared.Workspace.Latest;
     ModSource? Source => SourcePicker.SelectedItem is ComboBoxItem { Tag: ModSource source } ? source : null;
     Window? Owner => ViewTools.Owner(this);
@@ -97,6 +102,8 @@ partial class ModsTab : UserControl
         await ModBrowser.RefreshClientVersionAsync();
         Render();
     }
+
+    public void RefreshAdvancedModdingUi() => Render();
 
     // ---- Lists ----
 
@@ -671,6 +678,10 @@ partial class ModsTab : UserControl
         _pageEntry = entry;
         _form = null;
         _pageReadme = "";
+        _pageChangelogSections = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        _pageChangelogLoaded = false;
+        _versionExpanded.Clear();
+        CommandsSearch.Text = "";
         _pageGeneration++;
         InstalledView.IsVisible = BrowseView.IsVisible = false;
         ModPage.IsVisible = true;
@@ -678,7 +689,11 @@ partial class ModsTab : UserControl
         PageTabs.SelectedItem = ModOverviewPage;
         PageScroll.ScrollToHome();
         RefreshPage(loadReadme: false);
-        if (PageOpen) _ = LoadReadmeAsync(_pageItem, _pageEntry);
+        if (PageOpen)
+        {
+            _ = LoadReadmeAsync(_pageItem, _pageEntry);
+            if (AdvancedModdingUi) _ = LoadChangelogAsync(_pageItem, _pageEntry);
+        }
     }
 
     void PageTabChanged(object? sender, SelectionChangedEventArgs e)
@@ -718,6 +733,9 @@ partial class ModsTab : UserControl
         {
             _pageGeneration++;
             _pageReadme = "";
+            _pageChangelogSections = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            _pageChangelogLoaded = false;
+            _versionExpanded.Clear();
         }
         _pageItem = item;
         _pageEntry = entry;
@@ -740,9 +758,11 @@ partial class ModsTab : UserControl
         ShowPageJob(_browser.Job(item?.Listing.Id ?? entry!.Id));
         PageAction.IsEnabled = item?.CanAct == true && _pageJob is null && CanUse;
         ToolTip.SetTip(PageAction, PageAction.IsEnabled ? null : UnavailableReason());
-        var history = item is null ? [] : _browser.HistoryFor(item);
-        VersionList.ItemsSource = history.Select(r => new VersionRow(item!, r)).ToList();
-        ModVersionsPage.IsVisible = history.Count > 0;
+        RefreshVersions(item, entry);
+        _pageCommands = ModCommandParser.Combine(entry?.Commands, item?.Listing.Commands);
+        ModCommandsPage.IsVisible = AdvancedModdingUi && _pageCommands.Count > 0;
+        ModCommandsPage.Header = L.Text("Commands ({0})", _pageCommands.Count);
+        FilterCommands();
         SettingsEditor.Show(ModSettingsPage, entry is not null);
         if (PageTabs.SelectedItem is TabItem { IsVisible: false }) PageTabs.SelectedItem = ModOverviewPage;
         PagePackageStatus.Text = entry is null || item is { Trust: not ModTrust.Ready } ? "" : new InstalledRow(entry, item).PackageStatus;
@@ -753,6 +773,7 @@ partial class ModsTab : UserControl
         ShowSettings(entry);
         if (_pageReadme.Length == 0) ShowOverview(PageDescription.Text ?? "");
         if (loadReadme && sourceChanged) _ = LoadReadmeAsync(_pageItem, _pageEntry);
+        if (AdvancedModdingUi && !_pageChangelogLoaded && (loadReadme || !sourceChanged)) _ = LoadChangelogAsync(_pageItem, _pageEntry);
     }
 
     /// <summary>The page's button follows the mod's job while one runs: "40%", "Installing…".</summary>
@@ -789,6 +810,88 @@ partial class ModsTab : UserControl
         if (generation != _pageGeneration || text.Length == 0) return;
         _pageReadme = text;
         ShowOverview(text);
+    }
+
+    async Task LoadChangelogAsync(BrowseItem? item, ModEntry? entry)
+    {
+        int generation = _pageGeneration;
+        _pageChangelogLoaded = true;
+        string text = await _browser.ChangelogAsync(item, entry);
+        if (generation != _pageGeneration || text.Length == 0) return;
+        var sections = ModChangelog.ParseChangelogMarkdown(text);
+        if (sections.Count == 0) return;
+        _pageChangelogSections = sections;
+        if (PageOpen && _pageItem is not null)
+            RefreshVersions(_pageItem, _pageEntry);
+    }
+
+    void RefreshVersions(BrowseItem? item, ModEntry? entry)
+    {
+        bool advanced = AdvancedModdingUi;
+        var history = item is null ? [] : _browser.HistoryFor(item);
+        VersionList.ItemsSource = history.Select((r, index) =>
+        {
+            string key = r.Version.ToString();
+            bool? expanded = _versionExpanded.TryGetValue(key, out bool saved) ? saved : null;
+            return new VersionRow(item!, r, _pageChangelogSections, IsLatest: index == 0, Expanded: expanded, AdvancedView: advanced);
+        }).ToList();
+        ModVersionsPage.IsVisible = history.Count > 0;
+        string banner = advanced ? ModsText.VersionsUpdateBanner(item, entry, history) : "";
+        VersionsUpdateText.Text = banner;
+        VersionsUpdateBanner.IsVisible = banner.Length > 0;
+        VersionsUpdateButton.IsEnabled = item?.CanAct == true && _pageJob is null && CanUse;
+        ToolTip.SetTip(VersionsUpdateButton, VersionsUpdateButton.IsEnabled ? null : UnavailableReason());
+    }
+
+    void ToggleVersionChangelog(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { DataContext: VersionRow row }) return;
+        e.Handled = true;
+        row.IsExpanded = !row.IsExpanded;
+        _versionExpanded[row.Version] = row.IsExpanded;
+    }
+
+    void VersionChangelogBorderPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == IsVisibleProperty && sender is Border { Child: StackPanel panel })
+            UpdateVersionChangelogPanel(panel);
+    }
+
+    void VersionChangelogDataContextChanged(object? sender, EventArgs e) => UpdateVersionChangelogPanel(sender as StackPanel);
+
+    void UpdateVersionChangelogPanel(StackPanel? panel)
+    {
+        if (panel is null) return;
+        if (panel.DataContext is VersionRow { ShowChangelog: true } row)
+            MarkdownView.SetMarkdown(panel, row.FullChangelog, ModsText.ReadmeBase(row.Item), this);
+        else
+            panel.Children.Clear();
+    }
+
+    void FilterCommands()
+    {
+        var filtered = ModCommandParser.Filter(_pageCommands, CommandsSearch.Text ?? "");
+        CommandList.ItemsSource = filtered.Select(c => new CommandRow(c)).ToList();
+        CommandsEmpty.Text = L.Text("No commands match your filter.");
+        CommandsEmpty.IsVisible = filtered.Count == 0;
+    }
+
+    void CommandsSearchChanged(object? sender, TextChangedEventArgs e)
+    {
+        if (_shared is not null) FilterCommands();
+    }
+
+    async void CopyCommand(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { DataContext: CommandRow row } button) return;
+        e.Handled = true;
+        if (!await ViewTools.Copy(this, row.Command)) return;
+        var token = new object();
+        button.Tag = token;
+        button.Content = L.Text("Copied");
+        await Task.Delay(1500);
+        if (ReferenceEquals(button.Tag, token))
+            button.Content = L.Text("Copy");
     }
 
     /// <summary>The Overview: the README, drawn as Markdown (no HTML or images), or the description when there is none.</summary>

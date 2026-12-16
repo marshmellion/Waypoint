@@ -1469,6 +1469,9 @@
   <data name="Text_1b28bb60c464" xml:space="preserve">
     <value>删除已不再打开的拉取请求的本地 pr/&lt;n&gt; 分支（当前分支除外）</value>
   </data>
+  <data name="Text_1b28bb97019e" xml:space="preserve">
+    <value>命令 ({0})</value>
+  </data>
   <data name="Text_1b3077ef00f7" xml:space="preserve">
     <value>为所有职业提供 3.26 的特拉苏斯雇佣兵。可永久雇用并装备各部位传奇装备（含胸甲），可选在抵达泥滩后使各战斗区域生成遭遇。光耀者加成默认开启，每项可独立关闭。</value>
   </data>
@@ -2971,6 +2974,9 @@
   </data>
   <data name="Text_3680fcad01f4" xml:space="preserve">
     <value>水晶塔</value>
+  </data>
+  <data name="Text_36829fce26a2" xml:space="preserve">
+    <value>高级模组界面</value>
   </data>
   <data name="Text_3697474827b1" xml:space="preserve">
     <value>玩家每次选择移动速度时获得的移动速度提高幅度。</value>
@@ -7516,6 +7522,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_9189afb0e678" xml:space="preserve">
     <value>要从已保存的物品中删除 {0} 吗？</value>
   </data>
+  <data name="Text_9191e1f1224c" xml:space="preserve">
+    <value>隐藏更新日志</value>
+  </data>
   <data name="Text_9196973e506e" xml:space="preserve">
     <value>航行速度</value>
   </data>
@@ -7627,6 +7636,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_934fef4b8819" xml:space="preserve">
     <value>永久雇佣兵身上由技能提供的非诅咒光环效果提高 50%，击中时有 100% 几率嘲讽。</value>
+  </data>
+  <data name="Text_9353a6f13073" xml:space="preserve">
+    <value>筛选命令…</value>
   </data>
   <data name="Text_93638ea9e0b0" xml:space="preserve">
     <value>灰度</value>
@@ -8024,6 +8036,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_99efec87ba2a" xml:space="preserve">
     <value>解决工作区冲突</value>
+  </data>
+  <data name="Text_9a01feecae67" xml:space="preserve">
+    <value>复制命令</value>
   </data>
   <data name="Text_9a05eeed8b20" xml:space="preserve">
     <value>“发放物品”通过 Waypoint Tools 模组完成，但没有正在运行的游戏加载了它。请开始游戏，如果它已关闭，请在“模组”中开启它，用角色进入一个区域，然后再次发放物品。</value>
@@ -10734,6 +10749,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_ce8500faa0de" xml:space="preserve">
     <value>工人工资</value>
   </data>
+  <data name="Text_ce8b8ffd9ea9" xml:space="preserve">
+    <value>有可用更新：{0} → {1}（{2} 个新版本）</value>
+  </data>
   <data name="Text_cebea94648e1" xml:space="preserve">
     <value>陷阱与谜题</value>
   </data>
@@ -11034,6 +11052,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d4b1ea5708dd" xml:space="preserve">
     <value>概览</value>
   </data>
+  <data name="Text_d4bda72bc7da" xml:space="preserve">
+    <value>显示高级模组视图，包括兼容性详情、模组命令和可展开的版本更新日志。</value>
+  </data>
   <data name="Text_d4c9f823432c" xml:space="preserve">
     <value>-Walkmaps：用 Frida 采集每个区域的行走地图（GettingStarted 第 9 步）</value>
   </data>
@@ -11174,6 +11195,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_d7a2fea36f19" xml:space="preserve">
     <value>安装向导会下载一个。它有自己的角色；你的角色留在这里的最新版中。</value>
+  </data>
+  <data name="Text_d7b33cae7f55" xml:space="preserve">
+    <value>此模组提供的聊天命令。</value>
   </data>
   <data name="Text_d7b563a3ba47" xml:space="preserve">
     <value>无法写入已保存的物品：{0}</value>
@@ -11638,6 +11662,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_e034e372a2fe" xml:space="preserve">
     <value>源码模组会构建到 Mods/Binaries 中。安装源码模组前请先选择默认模组文件夹。</value>
+  </data>
+  <data name="Text_e04835e71b94" xml:space="preserve">
+    <value>没有符合筛选条件的命令。</value>
   </data>
   <data name="Text_e07516dda33d" xml:space="preserve">
     <value>来自 Steam 的客户端</value>
@@ -12176,6 +12203,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_ea93d6a262ec" xml:space="preserve">
     <value>工具</value>
+  </data>
+  <data name="Text_ead07c84baac" xml:space="preserve">
+    <value>更新日志</value>
   </data>
   <data name="Text_ead0b90e1990" xml:space="preserve">
     <value>仅限在此创建的配置文件，不能是当前使用的或最后一个。它会移到回收站。</value>

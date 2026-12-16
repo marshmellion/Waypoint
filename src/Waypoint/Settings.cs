@@ -119,6 +119,8 @@ sealed class Settings
     public List<string> History { get; set; } = [];
     /// <summary>Mod repositories the player added to Browse ("owner/name" or "owner/name/tree/branch"), beside the official one.</summary>
     public List<string> ModRepositories { get; set; } = [];
+    /// <summary>Opt-in advanced modding views (compatibility details, mod commands tab, and expandable version changelogs).</summary>
+    public bool AdvancedModdingUi { get; set; } = false;
     /// <summary>Opt-in NativeMods client extender preferences, scoped by LocalExile folder (OFF by default).</summary>
     public Dictionary<string, NativeModsPreference> NativeMods { get; set; } = [];
 

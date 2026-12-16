@@ -1469,6 +1469,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_1b28bb60c464" xml:space="preserve">
     <value>Deletes the local pr/&lt;n&gt; branches of pull requests that are no longer open (not the current one)</value>
   </data>
+  <data name="Text_1b28bb97019e" xml:space="preserve">
+    <value>Commands ({0})</value>
+  </data>
   <data name="Text_1b3077ef00f7" xml:space="preserve">
     <value>Brings 3.26 Mercenaries of Trarthus to every class: permanent mercenaries, all unique slots including body armour, optional all-zone spawning from Mud Flats, and Luminary bonuses that are on by default and can each be turned off.</value>
   </data>
@@ -2971,6 +2974,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_3680fcad01f4" xml:space="preserve">
     <value>Fonts</value>
+  </data>
+  <data name="Text_36829fce26a2" xml:space="preserve">
+    <value>Advanced modding UI</value>
   </data>
   <data name="Text_3697474827b1" xml:space="preserve">
     <value>Increased movement speed gained each time the player chooses movement speed.</value>
@@ -7516,6 +7522,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_9189afb0e678" xml:space="preserve">
     <value>Delete {0} from the saved items?</value>
   </data>
+  <data name="Text_9191e1f1224c" xml:space="preserve">
+    <value>Hide changelog</value>
+  </data>
   <data name="Text_9196973e506e" xml:space="preserve">
     <value>Shipping speed</value>
   </data>
@@ -7627,6 +7636,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_934fef4b8819" xml:space="preserve">
     <value>Your permanent mercenary has 50% increased effect of non-curse auras from skills and 100% chance to taunt on hit.</value>
+  </data>
+  <data name="Text_9353a6f13073" xml:space="preserve">
+    <value>Filter commands…</value>
   </data>
   <data name="Text_93638ea9e0b0" xml:space="preserve">
     <value>Grayscale</value>
@@ -8024,6 +8036,9 @@ Dependencies: {3}
   </data>
   <data name="Text_99efec87ba2a" xml:space="preserve">
     <value>Resolve the workspace conflict</value>
+  </data>
+  <data name="Text_9a01feecae67" xml:space="preserve">
+    <value>Copy command</value>
   </data>
   <data name="Text_9a05eeed8b20" xml:space="preserve">
     <value>Give item uses the Waypoint Tools mod, and no running game has it loaded. Play, turn it on in Mods if it is off, enter an area with a character, then give the item again.</value>
@@ -10734,6 +10749,9 @@ Client: {2}</value>
   <data name="Text_ce8500faa0de" xml:space="preserve">
     <value>Worker wages</value>
   </data>
+  <data name="Text_ce8b8ffd9ea9" xml:space="preserve">
+    <value>Update available: {0} → {1} ({2} newer version(s))</value>
+  </data>
   <data name="Text_cebea94648e1" xml:space="preserve">
     <value>Gauntlets and puzzles</value>
   </data>
@@ -11034,6 +11052,9 @@ Client: {2}</value>
   <data name="Text_d4b1ea5708dd" xml:space="preserve">
     <value>Overview</value>
   </data>
+  <data name="Text_d4bda72bc7da" xml:space="preserve">
+    <value>Shows advanced modding views, including compatibility details, mod commands, and expandable version changelogs.</value>
+  </data>
   <data name="Text_d4c9f823432c" xml:space="preserve">
     <value>-Walkmaps: capture each area's walk map with Frida (GettingStarted step 9)</value>
   </data>
@@ -11174,6 +11195,9 @@ Client: {2}</value>
   </data>
   <data name="Text_d7a2fea36f19" xml:space="preserve">
     <value>The setup guide downloads one. It starts with its own characters; yours stay here in Latest.</value>
+  </data>
+  <data name="Text_d7b33cae7f55" xml:space="preserve">
+    <value>Chat commands provided by this mod.</value>
   </data>
   <data name="Text_d7b563a3ba47" xml:space="preserve">
     <value>The saved items could not be written: {0}</value>
@@ -11638,6 +11662,9 @@ Your previous character state was backed up before applying. Start the servers a
   </data>
   <data name="Text_e034e372a2fe" xml:space="preserve">
     <value>Source mods build into Mods/Binaries. Select the normal mod folder before installing source mods.</value>
+  </data>
+  <data name="Text_e04835e71b94" xml:space="preserve">
+    <value>No commands match your filter.</value>
   </data>
   <data name="Text_e07516dda33d" xml:space="preserve">
     <value>Client from Steam</value>
@@ -12176,6 +12203,9 @@ Your previous character state was backed up before applying. Start the servers a
   </data>
   <data name="Text_ea93d6a262ec" xml:space="preserve">
     <value>Tools</value>
+  </data>
+  <data name="Text_ead07c84baac" xml:space="preserve">
+    <value>Changelog</value>
   </data>
   <data name="Text_ead0b90e1990" xml:space="preserve">
     <value>Only a profile made here, never the active one or the last. It goes to the Recycle Bin.</value>

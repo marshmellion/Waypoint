@@ -34,6 +34,11 @@
                 <StackPanel x:Name="DataRows" />
             </GroupBox>
 
+            <GroupBox Header="{l:Loc 'Mods'}">
+                <CheckBox x:Name="AdvancedModdingUi" Content="{l:Loc 'Advanced modding UI'}" Checked="AdvancedModdingUiClicked" Unchecked="AdvancedModdingUiClicked"
+                          ToolTip="{l:Loc 'Shows advanced modding views, including compatibility details, mod commands, and expandable version changelogs.'}" />
+            </GroupBox>
+
             <!-- Opt-in LECE (LocalExile Client Extender) (OFF by default). -->
             <GroupBox x:Name="NativeModsGroup" Header="{l:Loc 'LECE (LocalExile Client Extender)'}">
                 <StackPanel>

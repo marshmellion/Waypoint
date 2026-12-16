@@ -1469,6 +1469,9 @@
   <data name="Text_1b28bb60c464" xml:space="preserve">
     <value>Удаляет локальные ветки pr/&lt;n&gt; закрытых запросов на слияние (кроме текущей)</value>
   </data>
+  <data name="Text_1b28bb97019e" xml:space="preserve">
+    <value>Команды ({0})</value>
+  </data>
   <data name="Text_1b3077ef00f7" xml:space="preserve">
     <value>Добавляет наёмников Трарта из 3.26 для всех классов: постоянный найм, уникальные предметы во всех ячейках, включая нагрудник, и необязательные встречи во всех боевых областях с Илистых низин. Бонусы Светоча включены по умолчанию, каждый можно отключить отдельно.</value>
   </data>
@@ -2971,6 +2974,9 @@
   </data>
   <data name="Text_3680fcad01f4" xml:space="preserve">
     <value>Купели</value>
+  </data>
+  <data name="Text_36829fce26a2" xml:space="preserve">
+    <value>Расширенный интерфейс модов</value>
   </data>
   <data name="Text_3697474827b1" xml:space="preserve">
     <value>Повышение скорости передвижения, получаемое каждый раз при выборе скорости передвижения.</value>
@@ -7516,6 +7522,9 @@ Waypoint сначала создаст резервную копию. Экипи
   <data name="Text_9189afb0e678" xml:space="preserve">
     <value>Удалить «{0}» из сохранённых?</value>
   </data>
+  <data name="Text_9191e1f1224c" xml:space="preserve">
+    <value>Скрыть список изменений</value>
+  </data>
   <data name="Text_9196973e506e" xml:space="preserve">
     <value>Скорость доставки</value>
   </data>
@@ -7627,6 +7636,9 @@ Waypoint сначала создаст резервную копию. Экипи
   </data>
   <data name="Text_934fef4b8819" xml:space="preserve">
     <value>На постоянного наёмника на 50% сильнее действуют ауры от умений, кроме проклятий. Его удары со 100% вероятностью провоцируют врага.</value>
+  </data>
+  <data name="Text_9353a6f13073" xml:space="preserve">
+    <value>Фильтр команд…</value>
   </data>
   <data name="Text_93638ea9e0b0" xml:space="preserve">
     <value>Оттенки серого</value>
@@ -8024,6 +8036,9 @@ Waypoint сначала создаст резервную копию. Экипи
   </data>
   <data name="Text_99efec87ba2a" xml:space="preserve">
     <value>Устраните конфликт рабочей папки</value>
+  </data>
+  <data name="Text_9a01feecae67" xml:space="preserve">
+    <value>Копировать команду</value>
   </data>
   <data name="Text_9a05eeed8b20" xml:space="preserve">
     <value>«Выдать предмет» работает через мод Waypoint Tools, а ни одна запущенная игра его не загрузила. Нажмите «Играть», включите мод в разделе «Моды», если он выключен, войдите в локацию персонажем и выдайте предмет снова.</value>
@@ -10734,6 +10749,9 @@ Waypoint сначала создаст резервную копию сохра�
   <data name="Text_ce8500faa0de" xml:space="preserve">
     <value>Оплата рабочих</value>
   </data>
+  <data name="Text_ce8b8ffd9ea9" xml:space="preserve">
+    <value>Доступно обновление: {0} → {1} (новых версий: {2})</value>
+  </data>
   <data name="Text_cebea94648e1" xml:space="preserve">
     <value>Ловушки и головоломки</value>
   </data>
@@ -11034,6 +11052,9 @@ Waypoint сначала создаст резервную копию сохра�
   <data name="Text_d4b1ea5708dd" xml:space="preserve">
     <value>Обзор</value>
   </data>
+  <data name="Text_d4bda72bc7da" xml:space="preserve">
+    <value>Показывать расширенные разделы для модов: сведения о совместимости, команды модов и раскрывающиеся списки изменений версий.</value>
+  </data>
   <data name="Text_d4c9f823432c" xml:space="preserve">
     <value>-Walkmaps: записывать планировку каждой области через Frida (шаг 9 в GettingStarted)</value>
   </data>
@@ -11174,6 +11195,9 @@ Waypoint сначала создаст резервную копию сохра�
   </data>
   <data name="Text_d7a2fea36f19" xml:space="preserve">
     <value>Мастер настройки скачает его. В нём будут свои персонажи, а ваши останутся здесь, в «Новейшей».</value>
+  </data>
+  <data name="Text_d7b33cae7f55" xml:space="preserve">
+    <value>Чат-команды, добавляемые этим модом.</value>
   </data>
   <data name="Text_d7b563a3ba47" xml:space="preserve">
     <value>Не удалось записать сохранённые предметы: {0}</value>
@@ -11638,6 +11662,9 @@ Waypoint сначала создаст резервную копию сохра�
   </data>
   <data name="Text_e034e372a2fe" xml:space="preserve">
     <value>Моды из исходников собираются в Mods/Binaries. Выберите обычную папку модов перед установкой модов из исходников.</value>
+  </data>
+  <data name="Text_e04835e71b94" xml:space="preserve">
+    <value>Нет команд, подходящих под фильтр.</value>
   </data>
   <data name="Text_e07516dda33d" xml:space="preserve">
     <value>Клиент из Steam</value>
@@ -12176,6 +12203,9 @@ Waypoint сначала создаст резервную копию сохра�
   </data>
   <data name="Text_ea93d6a262ec" xml:space="preserve">
     <value>Инструменты</value>
+  </data>
+  <data name="Text_ead07c84baac" xml:space="preserve">
+    <value>Список изменений</value>
   </data>
   <data name="Text_ead0b90e1990" xml:space="preserve">
     <value>Только профиль, созданный здесь, и никогда не активный или последний. Он перемещается в корзину.</value>

@@ -56,6 +56,8 @@ public sealed record ModListing(string Id, string Name, string Description, stri
     /// <summary>Optional NativeMods client payload summary from <c>mods.json</c> (<c>nativeClient</c>).</summary>
     public NativeClientSummary? NativeClient { get; init; }
     public bool HasNativeClient => NativeClient is not null;
+    /// <summary>Optional chat commands declared in <c>mods.json</c> (<c>commands</c>).</summary>
+    public IReadOnlyList<ModCommand> Commands { get; init; } = [];
 }
 
 /// <summary>Which LocalExile versions a mod says it works with: <c>compatibleClientVersions</c> in its mod.json (and the
@@ -183,6 +185,7 @@ public static class ModRepository
             {
                 Listed = Text("leagues") == "listed",
                 NativeClient = mod.TryGetProperty("nativeClient", out var nc) ? NativeModsClientStore.TryReadSummary(nc) : null,
+                Commands = mod.TryGetProperty("commands", out var cmds) ? ModCommandParser.Read(cmds) : [],
             });
         }
         return result;
@@ -377,6 +380,24 @@ public static class ModRepository
         response.EnsureSuccessStatusCode();
         string text = await response.Content.ReadAsStringAsync(stop);
         return text.Length > 256 * 1024 ? text[..(256 * 1024)] : text;
+    }
+
+    /// <summary>A mod's CHANGELOG.md from its repository, or "" when it has none or cannot be fetched.</summary>
+    public static async Task<string> ChangelogAsync(HttpClient client, ModSource source, ModListing mod, CancellationToken stop = default)
+    {
+        string relative = string.IsNullOrEmpty(mod.Path) ? "CHANGELOG.md" : mod.Path + "/CHANGELOG.md";
+        try
+        {
+            using var response = await client.GetAsync(source.FileUrl(relative), HttpCompletionOption.ResponseHeadersRead, stop).ConfigureAwait(false);
+            if (!response.IsSuccessStatusCode) return "";
+            if (response.Content.Headers.ContentLength > 256 * 1024) return "";
+            string text = await response.Content.ReadAsStringAsync(stop).ConfigureAwait(false);
+            return text.Length > 256 * 1024 ? text[..(256 * 1024)] : text;
+        }
+        catch (Exception e) when (!stop.IsCancellationRequested && (e is HttpRequestException or IOException or TaskCanceledException))
+        {
+            return "";
+        }
     }
 
     /// <summary>The file in a mod's folder that Waypoint draws in place of the mod's symbol.</summary>

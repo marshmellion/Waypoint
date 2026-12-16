@@ -21,6 +21,8 @@ partial class SettingsTab : UserControl
     public event Action? CheckUpdatesRequested;
     /// <summary>Developer Mode changed: the window shows the sections and the switch again.</summary>
     public event Action? DeveloperModeChanged;
+    /// <summary>Advanced modding UI toggled: Mods refreshes its views.</summary>
+    public event Action? AdvancedModdingUiChanged;
 
     public SettingsTab() => InitializeComponent();
 
@@ -72,6 +74,7 @@ partial class SettingsTab : UserControl
         TrayWhileGame.IsChecked = S.TrayWhileGameRuns;
         CheckAtStart.IsChecked = S.CheckForUpdates;
         KeepUpToDate.IsChecked = S.KeepUpToDate;
+        AdvancedModdingUi.IsChecked = S.AdvancedModdingUi;
         UseProfile.IsChecked = S.UseLocalProfile;
         DeveloperMode.IsChecked = S.Developer;
         // Versions of the game come from Steam for a release (ClientVersionsWindow), where the tool for it runs.
@@ -127,6 +130,9 @@ partial class SettingsTab : UserControl
         CheckAtStart.Content = L.Text("Look for updates at start");
         ToolTip.SetTip(CheckAtStart, L.Text("Look for a newer Waypoint release whenever it starts (release builds)"));
         KeepUpToDate.Content = L.Text("Keep LocalExile up to date");
+        ModsHeading.Text = L.Text("Mods");
+        AdvancedModdingUi.Content = L.Text("Advanced modding UI");
+        ToolTip.SetTip(AdvancedModdingUi, L.Text("Shows advanced modding views, including compatibility details, mod commands, and expandable version changelogs."));
         DeveloperHeading.Text = L.Text("Developer");
         DeveloperMode.Content = L.Text("Developer Mode");
         CheckoutHeading.Text = L.Text("Server checkout");
@@ -216,6 +222,14 @@ partial class SettingsTab : UserControl
         if (_loading || _shared is null) return;
         S.KeepUpToDate = KeepUpToDate.IsChecked == true;
         S.Save();
+    }
+
+    void AdvancedModdingUiClicked(object? sender, RoutedEventArgs e)
+    {
+        if (_loading || _shared is null) return;
+        S.AdvancedModdingUi = AdvancedModdingUi.IsChecked == true;
+        S.Save();
+        AdvancedModdingUiChanged?.Invoke();
     }
 
     /// <summary>The sidebar's switch moved: Simple and Advanced mode show different settings.</summary>

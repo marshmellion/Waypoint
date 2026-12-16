@@ -17,6 +17,8 @@ public partial class SettingsTab : UserControl
     internal event Action? CheckUpdatesRequested;
     /// <summary>Developer Mode changed: the window shows the sections and the switch again.</summary>
     internal event Action? DeveloperModeChanged;
+    /// <summary>Advanced modding UI toggled: Mods refreshes its views.</summary>
+    internal event Action? AdvancedModdingUiChanged;
 
     public SettingsTab() => InitializeComponent();
 
@@ -67,6 +69,7 @@ public partial class SettingsTab : UserControl
         TrayWhileGame.IsChecked = S.TrayWhileGameRuns;
         CheckAtStart.IsChecked = S.CheckForUpdates;
         KeepUpToDate.IsChecked = S.KeepUpToDate;
+        AdvancedModdingUi.IsChecked = S.AdvancedModdingUi;
         UseProfile.IsChecked = S.UseLocalProfile;
         DeveloperMode.IsChecked = S.Developer;
         // Versions of the game come from Steam for a release (ClientVersionsWindow), where the tool for it runs.
@@ -158,6 +161,14 @@ public partial class SettingsTab : UserControl
         if (_loading || _shared is null) return;
         S.KeepUpToDate = KeepUpToDate.IsChecked == true;
         S.Save();
+    }
+
+    void AdvancedModdingUiClicked(object sender, RoutedEventArgs e)
+    {
+        if (_loading || _shared is null) return;
+        S.AdvancedModdingUi = AdvancedModdingUi.IsChecked == true;
+        S.Save();
+        AdvancedModdingUiChanged?.Invoke();
     }
 
     /// <summary>The sidebar's switch moved: Simple and Advanced mode show different settings.</summary>

@@ -133,9 +133,33 @@ sealed record BrowseItem(ModSource Source, ModListing Listing, ModRelease? Relea
         : null;
 }
 
-/// <summary>A row of a mod page's Versions: one release, installable when it is not the installed version.</summary>
-sealed record VersionRow(BrowseItem Item, ModRelease Release)
+/// <summary>A row of a mod page's Versions: one release, installable when it is not the installed version, with an expandable changelog.</summary>
+sealed record VersionRow : System.ComponentModel.INotifyPropertyChanged
 {
+    bool _isExpanded;
+
+    public VersionRow(BrowseItem Item, ModRelease Release, IReadOnlyDictionary<string, string>? ChangelogSections = null,
+        bool IsLatest = false, bool? Expanded = null, bool AdvancedView = true)
+    {
+        this.Item = Item;
+        this.Release = Release;
+        this.IsLatest = IsLatest;
+        this.AdvancedView = AdvancedView;
+        FullChangelog = ModChangelog.ResolveNotes(Release, ChangelogSections);
+        Summary = ModChangelog.SummaryLine(FullChangelog);
+        _isExpanded = Expanded ?? (IsLatest && HasChangelog);
+    }
+
+    public BrowseItem Item { get; init; }
+    public ModRelease Release { get; init; }
+    public bool IsLatest { get; init; }
+    public bool AdvancedView { get; init; }
+    public bool ShowCompactRow => !AdvancedView;
+    public bool ShowAdvancedRow => AdvancedView;
+    public string FullChangelog { get; }
+    public string Summary { get; }
+    public bool HasChangelog => FullChangelog.Length > 0;
+    public bool HasSummary => Summary.Length > 0;
     public string Version => Release.Version.ToString();
     public string Date => Release.Published?.ToLocalTime().ToString("d") ?? "";
     public string Size => Release.ZipBytes > 0 ? L.Text("{0:N0} KB", Math.Max(1, Release.ZipBytes / 1024)) : "";
@@ -152,8 +176,38 @@ sealed record VersionRow(BrowseItem Item, ModRelease Release)
         }
     }
     public bool IsInstalled => Item.Trust == ModTrust.Ready && Item.InstalledVersion is { } installed && !installed.IsNewerThan(Release.Version) && !Release.Version.IsNewerThan(installed);
+    public string BadgeText => (IsLatest, IsInstalled) switch
+    {
+        (true, true) => L.Text("Latest") + " · " + L.Text("Installed"),
+        (true, false) => L.Text("Latest"),
+        (false, true) => L.Text("Installed"),
+        _ => "",
+    };
     public bool CanAct => !Repo.LegacyReleaseMods && Item.Trust == ModTrust.Ready && Release.Identified && !IsInstalled;
     public string ActionText => IsInstalled ? L.Text("Installed") : L.Text("Install");
+    public bool IsExpanded
+    {
+        get => _isExpanded;
+        set
+        {
+            if (_isExpanded == value) return;
+            _isExpanded = value;
+            PropertyChanged?.Invoke(this, new(nameof(IsExpanded)));
+            PropertyChanged?.Invoke(this, new(nameof(ShowChangelog)));
+            PropertyChanged?.Invoke(this, new(nameof(ToggleText)));
+        }
+    }
+    public bool ShowChangelog => AdvancedView && HasChangelog && IsExpanded;
+    public string ToggleText => IsExpanded ? L.Text("Hide changelog") : L.Text("Changelog");
+
+    public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+}
+
+/// <summary>A row of a mod page's Commands tab.</summary>
+sealed record CommandRow(ModCommand Value)
+{
+    public string Command => Value.Command;
+    public string Description => Value.Description;
 }
 
 /// <summary>An install, build or uninstall running for one mod: what its row shows in place of its button. Changes are
@@ -914,6 +968,21 @@ sealed class ModBrowser(Shared shared) : IDisposable
         {
             string file = Path.Combine(folder, "README.md");
             if (folder.Length > 0 && File.Exists(file) && ModCatalog.Physical(file) && new FileInfo(file).Length < 256 * 1024) return await File.ReadAllTextAsync(file);
+        }
+        return "";
+    }
+
+    /// <summary>A mod's CHANGELOG.md: from its repository for a listed mod, from its folder (or source project) otherwise.</summary>
+    public async Task<string> ChangelogAsync(BrowseItem? item, ModEntry? installed)
+    {
+        if (item is not null)
+        {
+            try { if (await ModRepository.ChangelogAsync(_http, item.Canonical, item.Listing) is { Length: > 0 } text) return text; }
+            catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { }
+        }
+        foreach (string folder in new[] { installed?.Folder ?? "", installed?.Project is { Length: > 0 } p && shared.Workspace.Latest is { } state ? ModCatalog.SourceModRoot(state.Root, p) : "" })
+        {
+            if (ModCatalog.Changelog(folder) is { Length: > 0 } local) return local;
         }
         return "";
     }
@@ -2120,4 +2189,13 @@ static class ModsText
 
     public static string Untrusted(BrowseItem item) =>
         L.Text("{0} comes from {1}, not from the official mods. A mod runs with the Gateway's rights on your PC: install it only from a repository you trust.", item.Title, item.Publisher?.Label ?? item.Source.Selection);
+
+    public static string VersionsUpdateBanner(BrowseItem? item, ModEntry? entry, IReadOnlyList<ModRelease> history)
+    {
+        if (item is not { Offer: ModOffer.Update } || history.Count == 0) return "";
+        string installed = item.InstalledVersion?.ToString() ?? entry?.Version ?? "?";
+        int newerCount = item.InstalledVersion is { } iv ? ModChangelog.UpdatesSinceInstalled(history, iv).Count : history.Count;
+        if (newerCount <= 0) newerCount = 1;
+        return L.Text("Update available: {0} → {1} ({2} newer version(s))", installed, item.Latest, newerCount);
+    }
 }

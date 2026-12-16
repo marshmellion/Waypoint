@@ -1231,7 +1231,12 @@ matches both the manifest text and its translation. Clicking a row opens the mod
 drawn as GitHub-flavoured Markdown with Markdig; images show their alt text, HTML is left out, relative links open
 the mod's folder on GitHub), its shared settings editor
 (all declared types below; written to `data/mods/<id>.json`, which holds only what differs from the defaults,
-and a running Gateway reloads the mod), and its releases (Versions, each installable). The page scrolls as one, its heading
+and a running Gateway reloads the mod), and its releases (Versions, each installable). When **Settings → Mods → Advanced modding UI** (off by default) is enabled, a mod page also reveals:
+
+- **Commands**: shown beside **Overview** whenever the installed `mod.json` or repository `mods.json` declares an optional `"commands"` array (object entries `{"command": "/foo", "description": "…"}` or plain string shorthands, capped at 256). Lists each command with a search filter (`Filter commands…`), description, and a **Copy** button.
+- **Enhanced Versions**: adds an update summary banner when a newer version is available (`Update available: <installed> → <latest> (<n> newer version(s))`), `Latest` / `Installed` badges, single-line summaries, and expandable Markdown changelogs (`ModChangelog`) resolved from each GitHub release's body or, when blank, the mod's `CHANGELOG.md` (remote or local, up to 256 KB). With **Advanced modding UI** off, **Versions** keeps its compact non-expanding rows and **Commands** stays hidden.
+
+The page scrolls as one, its heading
 and tabs with it; the back button stays above it, and the settings' Save bar below it on the Settings tab. Right-clicking a
 row shows its actions; **Uninstall** asks first. Waypoint archives replaced or uninstalled files in `Mods/.replaced/<stamp>/`.
 With a custom mod folder, server files go to `.replaced/<stamp>/` inside that folder. Removed client files go to

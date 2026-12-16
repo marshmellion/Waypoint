@@ -39,6 +39,13 @@
         </StackPanel>
       </Border>
 
+      <Border Classes="card">
+        <StackPanel Spacing="4">
+          <TextBlock x:Name="ModsHeading" Classes="heading" />
+          <CheckBox x:Name="AdvancedModdingUi" IsCheckedChanged="AdvancedModdingUiClicked" />
+        </StackPanel>
+      </Border>
+
       <!-- Opt-in NativeMods client script extender (OFF by default). -->
       <Border x:Name="NativeModsCard" Classes="card">
         <StackPanel Spacing="6">
